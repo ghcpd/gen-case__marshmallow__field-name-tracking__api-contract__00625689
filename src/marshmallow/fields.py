@@ -711,12 +711,12 @@ class Pluck(Nested):
         super().__init__(
             nested, only=(field_name,), many=many, unknown=unknown, **kwargs
         )
-        self.field_name = field_name
+        self.pluck_field_name = field_name
 
     @property
     def _field_data_key(self) -> str:
-        only_field = self.schema.fields[self.field_name]
-        return only_field.data_key or self.field_name
+        only_field = self.schema.fields[self.pluck_field_name]
+        return only_field.data_key or self.pluck_field_name
 
     def _serialize(self, nested_obj, attr, obj, **kwargs):
         ret = super()._serialize(nested_obj, attr, obj, **kwargs)
