@@ -1,0 +1,57 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: marshmallow-code/marshmallow
+- Local repo: /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_goldeneye_z6rw9y8k/repo  (read & edit files here)
+- Docker container: bugbash-99d6bfc5  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Pluck fields completely broken after upgrade to latest version
+
+Hi, I just upgraded marshmallow to the latest version and all my schemas that use the shorthand for extracting a single value from nested objects have completely stopped working. I'm getting a KeyError whenever I try to serialize or deserialize anything with those fields.
+
+For context, I have a pretty standard setup: a parent schema with a field that references a child schema but only extracts one particular value (like just the "id" or "name" from a related object). This pattern has been working perfectly for months.
+
+After the upgrade, both serializing (dump) and deserializing (load) fail with a KeyError. The error message shows the name of the field in the *parent* schema rather than the name of the field I actually wanted to extract from the child schema. It's like the library is confusing which field name to use - it seems to be looking up the wrong name in the wrong place.
+
+For example, if I have a parent with a field called "author" that should extract just the "name" from an Author schema, it now tries to look up "author" inside the Author schema (which obviously doesn't exist there) instead of looking up "name".
+
+This is a complete blocker for us. We have dozens of schemas using this pattern across our API and everything is broken. Serialization fails, deserialization fails, and there's no workaround short of restructuring all our schemas to use full nested objects instead.
+
+I tried rolling back to the previous version and everything works fine, so this is definitely a regression in the latest release.
+
+My setup:
+- Python 3.10
+- marshmallow latest (just upgraded via pip)
+- Ubuntu 22.04
+
+Is anyone else seeing this? Could it be some kind of import caching issue or maybe a breaking change that wasn't documented?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-99d6bfc5 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_goldeneye_z6rw9y8k/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-99d6bfc5 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_goldeneye_z6rw9y8k/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_goldeneye_z6rw9y8k/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-99d6bfc5 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_goldeneye_z6rw9y8k/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
