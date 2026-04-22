@@ -416,8 +416,7 @@ class Field(typing.Generic[_InternalT]):
         self.root = self.root or (
             self.parent.root if isinstance(self.parent, Field) else self.parent
         )
-        # Always track the binding field name for inflection support
-        self.field_name = field_name
+        self.field_name = self.field_name or field_name
 
     def _serialize(
         self, value: _InternalT | None, attr: str | None, obj: typing.Any, **kwargs

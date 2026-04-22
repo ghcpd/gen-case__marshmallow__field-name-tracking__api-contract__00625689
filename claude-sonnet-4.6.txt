@@ -1,0 +1,982 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `c325f553-8652-4821-b9d7-b9054c54ce01`  
+> - **Started:** 4/22/2026, 5:22:49 AM  
+> - **Duration:** 2m 20s  
+> - **Exported:** 4/22/2026, 5:25:09 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_55b094cd.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 5s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_55b094cd.txt.**
+
+/tmp/prompt_55b094cd.txt
+
+<details>
+<summary>58 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: marshmallow-code/marshmallow
+7. - Local repo: /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo  (read & edit files here)
+8. - Docker container: bugbash-cd7b7821  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Pluck fields completely broken after upgrade to latest version
+12. 
+13. Hi, I just upgraded marshmallow to the latest version and all my schemas that use the shorthand for extracting a single value from nested objects have completely stopped working. I'm getting a KeyError whenever I try to serialize or deserialize anything with those fields.
+14. 
+15. For context, I have a pretty standard setup: a parent schema with a field that references a child schema but only extracts one particular value (like just the "id" or "name" from a related object). This pattern has been working perfectly for months.
+16. 
+17. After the upgrade, both serializing (dump) and deserializing (load) fail with a KeyError. The error message shows the name of the field in the *parent* schema rather than the name of the field I actually wanted to extract from the child schema. It's like the library is confusing which field name to use - it seems to be looking up the wrong name in the wrong place.
+18. 
+19. For example, if I have a parent with a field called "author" that should extract just the "name" from an Author schema, it now tries to look up "author" inside the Author schema (which obviously doesn't exist there) instead of looking up "name".
+20. 
+21. This is a complete blocker for us. We have dozens of schemas using this pattern across our API and everything is broken. Serialization fails, deserialization fails, and there's no workaround short of restructuring all our schemas to use full nested objects instead.
+22. 
+23. I tried rolling back to the previous version and everything works fine, so this is definitely a regression in the latest release.
+24. 
+25. My setup:
+26. - Python 3.10
+27. - marshmallow latest (just upgraded via pip)
+28. - Ubuntu 22.04
+29. 
+30. Is anyone else seeing this? Could it be some kind of import caching issue or maybe a breaking change that wasn't documented?
+31. 
+32. ## Setup (if needed)
+33. ```bash
+34. docker exec bugbash-cd7b7821 bash -c "cd /repo && pip install -e '.[dev]'"
+35. ```
+36. 
+37. ## Testing
+38. Files are bind-mounted — edits in /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo are immediately visible
+39. in the container. No sync step is needed.
+40. ```bash
+41. docker exec bugbash-cd7b7821 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs"
+42. ```
+43. 
+44. ## Workflow
+45. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo.
+46.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+47. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+48. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo.
+49. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+50.    docker exec bugbash-cd7b7821 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs"
+51. 5. **Iterate** until all tests pass.
+52. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo && git diff` to output the final patch.
+53. 
+54. IMPORTANT:
+55. - Only modify files necessary to fix the bug.
+56. - Do NOT refactor or change unrelated code.
+57. - Ensure ALL existing tests still pass.
+58.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src.**
+
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src
+
+```
+marshmallow
+```
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src**
+
+"**/*.py" in /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src
+
+<details>
+<summary>14 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/schema.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/utils.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/class_registry.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/__init__.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/types.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/constants.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/experimental/__init__.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/experimental/context.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/orderedset.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/validate.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/exceptions.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/error_store.py
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/decorators.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py**
+
+"class Pluck" (/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py)
+
+```
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:676:class Pluck(Nested):
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py (lines 600-750)
+
+<details>
+<summary>151 lines</summary>
+
+```
+600.                     self._schema.many = self.many
+601.                 self._schema._init_fields()
+602.             else:
+603.                 if isinstance(nested, type) and issubclass(nested, Schema):
+604.                     schema_class: type[Schema] = nested
+605.                 elif not isinstance(nested, (str, bytes)):
+606.                     raise ValueError(
+607.                         "`Nested` fields must be passed a "
+608.                         f"`Schema`, not {nested.__class__}."
+609.                     )
+610.                 else:
+611.                     schema_class = class_registry.get_class(nested, all=False)
+612.                 self._schema = schema_class(
+613.                     many=bool(self.many),
+614.                     only=self.only,
+615.                     exclude=self.exclude,
+616.                     load_only=self._nested_normalized_option("load_only"),
+617.                     dump_only=self._nested_normalized_option("dump_only"),
+618.                 )
+619.         return self._schema
+620. 
+621.     def _nested_normalized_option(self, option_name: str) -> list[str]:
+622.         nested_field = f"{self.name}."
+623.         return [
+624.             field.split(nested_field, 1)[1]
+625.             for field in getattr(self.root, option_name, set())
+626.             if field.startswith(nested_field)
+627.         ]
+628. 
+629.     def _serialize(self, nested_obj, attr, obj, **kwargs):
+630.         # Load up the schema first. This allows a RegistryError to be raised
+631.         # if an invalid schema name was passed
+632.         schema = self.schema
+633.         if nested_obj is None:
+634.             return None
+635.         many = schema.many or self.many
+636.         return schema.dump(nested_obj, many=many)
+637. 
+638.     def _test_collection(self, value: typing.Any) -> None:
+639.         many = self.schema.many or self.many
+640.         if many and not utils.is_collection(value):
+641.             raise self.make_error("type", input=value, type=value.__class__.__name__)
+642. 
+643.     def _load(
+644.         self,
+645.         value: typing.Any,
+646.         partial: bool | types.StrSequenceOrSet | None = None,  # noqa: FBT001
+647.     ):
+648.         try:
+649.             valid_data = self.schema.load(value, unknown=self.unknown, partial=partial)
+650.         except ValidationError as error:
+651.             raise ValidationError(
+652.                 error.messages, valid_data=error.valid_data
+653.             ) from error
+654.         return valid_data
+655. 
+656.     def _deserialize(
+657.         self,
+658.         value: typing.Any,
+659.         attr: str | None,
+660.         data: typing.Mapping[str, typing.Any] | None,
+661.         partial: bool | types.StrSequenceOrSet | None = None,  # noqa: FBT001
+662.         **kwargs,
+663.     ):
+664.         """Same as :meth:`Field._deserialize` with additional ``partial`` argument.
+665. 
+666.         :param partial: For nested schemas, the ``partial``
+667.             parameter passed to `marshmallow.Schema.load`.
+668. 
+669.         .. versionchanged:: 3.0.0
+670.             Add ``partial`` parameter.
+671.         """
+672.         self._test_collection(value)
+673.         return self._load(value, partial=partial)
+674. 
+675. 
+676. class Pluck(Nested):
+677.     """Allows you to replace nested data with one of the data's fields.
+678. 
+679.     Example: ::
+680. 
+681.         from marshmallow import Schema, fields
+682. 
+683. 
+684.         class ArtistSchema(Schema):
+685.             id = fields.Int()
+686.             name = fields.Str()
+687. 
+688. 
+689.         class AlbumSchema(Schema):
+690.             artist = fields.Pluck(ArtistSchema, "id")
+691. 
+692. 
+693.         in_data = {"artist": 42}
+694.         loaded = AlbumSchema().load(in_data)  # => {'artist': {'id': 42}}
+695.         dumped = AlbumSchema().dump(loaded)  # => {'artist': 42}
+696. 
+697.     :param nested: The Schema class or class name (string) to nest
+698.     :param str field_name: The key to pluck a value from.
+699.     :param kwargs: The same keyword arguments that :class:`Nested` receives.
+700.     """
+701. 
+702.     def __init__(
+703.         self,
+704.         nested: Schema | SchemaMeta | str | typing.Callable[[], Schema],
+705.         field_name: str,
+706.         *,
+707.         many: bool = False,
+708.         unknown: types.UnknownOption | None = None,
+709.         **kwargs: Unpack[_BaseFieldKwargs],
+710.     ):
+711.         super().__init__(
+712.             nested, only=(field_name,), many=many, unknown=unknown, **kwargs
+713.         )
+714.         self.field_name = field_name
+715. 
+716.     @property
+717.     def _field_data_key(self) -> str:
+718.         only_field = self.schema.fields[self.field_name]
+719.         return only_field.data_key or self.field_name
+720. 
+721.     def _serialize(self, nested_obj, attr, obj, **kwargs):
+722.         ret = super()._serialize(nested_obj, attr, obj, **kwargs)
+723.         if ret is None:
+724.             return None
+725.         if self.many:
+726.             return utils.pluck(ret, key=self._field_data_key)
+727.         return ret[self._field_data_key]
+728. 
+729.     def _deserialize(self, value, attr, data, partial=None, **kwargs):
+730.         self._test_collection(value)
+731.         if self.many:
+732.             value = [{self._field_data_key: v} for v in value]
+733.         else:
+734.             value = {self._field_data_key: value}
+735.         return self._load(value, partial=partial)
+736. 
+737. 
+738. class List(Field[list[_InternalT | None]]):
+739.     """A list field, composed with another `Field` class or
+740.     instance.
+741. 
+742.     Example: ::
+743. 
+744.         numbers = fields.List(fields.Float())
+745. 
+746.     :param cls_or_instance: A field class or instance.
+747.     :param kwargs: The same keyword arguments that :class:`Field` receives.
+748. 
+749.     .. versionchanged:: 3.0.0rc9
+750.         Does not serialize scalar values to single-item lists.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py**
+
+"self\.name" (/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py)
+
+<details>
+<summary>23 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-239-        self.error_messages = messages
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-240-
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-241-        self.parent: Field | Schema | None = None
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:242:        self.name: str | None = None
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-243-        self.root: Schema | None = None
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-244-        #: The field name used when binding this field to its parent schema.
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-245-        #: Set by :meth:`_bind_to_schema`. Useful for inflection support
+--
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-412-        :param parent: Parent object.
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-413-        """
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-414-        self.parent = self.parent or parent
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:415:        self.name = self.name or field_name
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-416-        self.root = self.root or (
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-417-            self.parent.root if isinstance(self.parent, Field) else self.parent
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-418-        )
+--
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-619-        return self._schema
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-620-
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-621-    def _nested_normalized_option(self, option_name: str) -> list[str]:
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:622:        nested_field = f"{self.name}."
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-623-        return [
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-624-            field.split(nested_field, 1)[1]
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py-625-            for field in getattr(self.root, option_name, set())
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 29s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py (lines 1-100)
+
+<details>
+<summary>100 lines</summary>
+
+```
+1. # ruff: noqa: SLF001
+2. from __future__ import annotations
+3. 
+4. import abc
+5. import collections
+6. import copy
+7. import datetime as dt
+8. import decimal
+9. import email.utils
+10. import ipaddress
+11. import math
+12. import numbers
+13. import typing
+14. import uuid
+15. from collections.abc import Mapping as _Mapping
+16. from enum import Enum as EnumType
+17. 
+18. try:
+19.     from typing import Unpack
+20. except ImportError:  # Remove when dropping Python 3.10
+21.     from typing_extensions import Unpack
+22. 
+23. # Remove when dropping Python 3.10
+24. try:
+25.     from backports.datetime_fromisoformat import MonkeyPatch
+26. except ImportError:
+27.     pass
+28. else:
+29.     MonkeyPatch.patch_fromisoformat()
+30. 
+31. from marshmallow import class_registry, types, utils, validate
+32. from marshmallow.constants import missing as missing_
+33. from marshmallow.exceptions import (
+34.     StringNotCollectionError,
+35.     ValidationError,
+36.     _FieldInstanceResolutionError,
+37. )
+38. from marshmallow.validate import And, Length
+39. 
+40. if typing.TYPE_CHECKING:
+41.     from marshmallow.schema import Schema, SchemaMeta
+42. 
+43. 
+44. __all__ = [
+45.     "IP",
+46.     "URL",
+47.     "UUID",
+48.     "AwareDateTime",
+49.     "Bool",
+50.     "Boolean",
+51.     "Constant",
+52.     "Date",
+53.     "DateTime",
+54.     "Decimal",
+55.     "Dict",
+56.     "Email",
+57.     "Enum",
+58.     "Field",
+59.     "Float",
+60.     "Function",
+61.     "IPInterface",
+62.     "IPv4",
+63.     "IPv4Interface",
+64.     "IPv6",
+65.     "IPv6Interface",
+66.     "Int",
+67.     "Integer",
+68.     "List",
+69.     "Mapping",
+70.     "Method",
+71.     "NaiveDateTime",
+72.     "Nested",
+73.     "Number",
+74.     "Pluck",
+75.     "Raw",
+76.     "Str",
+77.     "String",
+78.     "Time",
+79.     "TimeDelta",
+80.     "Tuple",
+81.     "Url",
+82. ]
+83. 
+84. _InternalT = typing.TypeVar("_InternalT")
+85. _ProcessorT = typing.TypeVar(
+86.     "_ProcessorT",
+87.     bound=types.PostLoadCallable | types.PreLoadCallable | types.Validator,
+88. )
+89. 
+90. 
+91. class _BaseFieldKwargs(typing.TypedDict, total=False):
+92.     load_default: typing.Any
+93.     dump_default: typing.Any
+94.     data_key: str | None
+95.     attribute: str | None
+96.     validate: types.Validator | typing.Iterable[types.Validator] | None
+97.     pre_load: types.PreLoadCallable | typing.Iterable[types.PreLoadCallable] | None
+98.     post_load: types.PostLoadCallable | typing.Iterable[types.PostLoadCallable] | None
+99.     required: bool
+100.     allow_none: bool | None
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py (lines 550-630)
+
+<details>
+<summary>81 lines</summary>
+
+```
+550.         *,
+551.         only: types.StrSequenceOrSet | None = None,
+552.         exclude: types.StrSequenceOrSet = (),
+553.         many: bool | None = None,
+554.         unknown: types.UnknownOption | None = None,
+555.         **kwargs: Unpack[_BaseFieldKwargs],
+556.     ):
+557.         # Raise error if only or exclude is passed as string, not list of strings
+558.         if only is not None and not utils.is_sequence_but_not_string(only):
+559.             raise StringNotCollectionError('"only" should be a collection of strings.')
+560.         if not utils.is_sequence_but_not_string(exclude):
+561.             raise StringNotCollectionError(
+562.                 '"exclude" should be a collection of strings.'
+563.             )
+564.         self.nested = nested
+565.         self.only = only
+566.         self.exclude = exclude
+567.         self.many = many
+568.         self.unknown = unknown
+569.         self._schema: Schema | None = None  # Cached Schema instance
+570.         super().__init__(**kwargs)
+571. 
+572.     @property
+573.     def schema(self) -> Schema:
+574.         """The nested Schema object."""
+575.         if not self._schema:
+576.             # defer the import of `marshmallow.schema` to avoid circular imports
+577.             from marshmallow.schema import Schema, SchemaMeta  # noqa: PLC0415
+578. 
+579.             nested = self.nested
+580.             if callable(nested) and not isinstance(nested, SchemaMeta):
+581.                 nested = nested()
+582. 
+583.             if isinstance(nested, dict):
+584.                 nested = Schema.from_dict(nested)
+585. 
+586.             if isinstance(nested, Schema):
+587.                 self._schema = copy.copy(nested)
+588.                 # Respect only and exclude and many passed from parent and re-initialize fields
+589.                 set_class = typing.cast("type[set]", self._schema.set_class)
+590.                 if self.only is not None:
+591.                     if self._schema.only is not None:
+592.                         original = self._schema.only
+593.                     else:  # only=None -> all fields
+594.                         original = self._schema.fields.keys()
+595.                     self._schema.only = set_class(self.only) & set_class(original)
+596.                 if self.exclude:
+597.                     original = self._schema.exclude
+598.                     self._schema.exclude = set_class(self.exclude) | set_class(original)
+599.                 if self.many is not None:
+600.                     self._schema.many = self.many
+601.                 self._schema._init_fields()
+602.             else:
+603.                 if isinstance(nested, type) and issubclass(nested, Schema):
+604.                     schema_class: type[Schema] = nested
+605.                 elif not isinstance(nested, (str, bytes)):
+606.                     raise ValueError(
+607.                         "`Nested` fields must be passed a "
+608.                         f"`Schema`, not {nested.__class__}."
+609.                     )
+610.                 else:
+611.                     schema_class = class_registry.get_class(nested, all=False)
+612.                 self._schema = schema_class(
+613.                     many=bool(self.many),
+614.                     only=self.only,
+615.                     exclude=self.exclude,
+616.                     load_only=self._nested_normalized_option("load_only"),
+617.                     dump_only=self._nested_normalized_option("dump_only"),
+618.                 )
+619.         return self._schema
+620. 
+621.     def _nested_normalized_option(self, option_name: str) -> list[str]:
+622.         nested_field = f"{self.name}."
+623.         return [
+624.             field.split(nested_field, 1)[1]
+625.             for field in getattr(self.root, option_name, set())
+626.             if field.startswith(nested_field)
+627.         ]
+628. 
+629.     def _serialize(self, nested_obj, attr, obj, **kwargs):
+630.         # Load up the schema first. This allows a RegistryError to be raised
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py (lines 240-260)
+
+<details>
+<summary>21 lines</summary>
+
+```
+240. 
+241.         self.parent: Field | Schema | None = None
+242.         self.name: str | None = None
+243.         self.root: Schema | None = None
+244.         #: The field name used when binding this field to its parent schema.
+245.         #: Set by :meth:`_bind_to_schema`. Useful for inflection support
+246.         #: where the original snake_case name is needed.
+247.         self.field_name: str | None = None
+248. 
+249.     def __repr__(self) -> str:
+250.         return (
+251.             f"<fields.{self.__class__.__name__}(dump_default={self.dump_default!r}, "
+252.             f"attribute={self.attribute!r}, "
+253.             f"validate={self.validate}, required={self.required}, "
+254.             f"load_only={self.load_only}, dump_only={self.dump_only}, "
+255.             f"load_default={self.load_default}, allow_none={self.allow_none}, "
+256.             f"error_messages={self.error_messages})>"
+257.         )
+258. 
+259.     def __deepcopy__(self, memo):
+260.         return copy.copy(self)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py (lines 400-450)
+
+<details>
+<summary>51 lines</summary>
+
+```
+400.         # Apply post_load functions
+401.         for func in self.post_load:
+402.             output = func(output)
+403.         return output
+404. 
+405.     # Methods for concrete classes to override.
+406. 
+407.     def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+408.         """Update field with values from its parent schema. Called by
+409.                 `Schema._bind_field <marshmallow.Schema._bind_field>`.
+410. 
+411.         :param field_name: Field name set in schema.
+412.         :param parent: Parent object.
+413.         """
+414.         self.parent = self.parent or parent
+415.         self.name = self.name or field_name
+416.         self.root = self.root or (
+417.             self.parent.root if isinstance(self.parent, Field) else self.parent
+418.         )
+419.         # Always track the binding field name for inflection support
+420.         self.field_name = field_name
+421. 
+422.     def _serialize(
+423.         self, value: _InternalT | None, attr: str | None, obj: typing.Any, **kwargs
+424.     ) -> typing.Any:
+425.         """Serializes ``value`` to a basic Python datatype. Noop by default.
+426.         Concrete :class:`Field` classes should implement this method.
+427. 
+428.         Example: ::
+429. 
+430.             class TitleCase(Field):
+431.                 def _serialize(self, value, attr, obj, **kwargs):
+432.                     if not value:
+433.                         return ""
+434.                     return str(value).title()
+435. 
+436.         :param value: The value to be serialized.
+437.         :param attr: The attribute or key on the object to be serialized.
+438.         :param obj: The object the value was pulled from.
+439.         :param kwargs: Field-specific keyword arguments.
+440.         :return: The serialized value
+441.         """
+442.         return value
+443. 
+444.     def _deserialize(
+445.         self,
+446.         value: typing.Any,
+447.         attr: str | None,
+448.         data: typing.Mapping[str, typing.Any] | None,
+449.         **kwargs,
+450.     ) -> _InternalT:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 5s</sub>
+
+### ✅ `bash`
+
+**Check recent git history**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo && git log --oneline -10
+
+```
+c82a6e5 (HEAD -> main) Buggy baseline (mutation applied)
+403bc7c Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 8s</sub>
+
+### ✅ `bash`
+
+**Check what changed in buggy baseline**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo && git diff HEAD~1 HEAD
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `bash`
+
+**Check what the buggy commit changed**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo && git show --stat HEAD
+
+<details>
+<summary>5 lines</summary>
+
+```
+commit c82a6e59211053bee56da78554e908e9fc0324fa (HEAD -> main)
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Wed Apr 22 05:22:34 2026 +0000
+
+    Buggy baseline (mutation applied)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Show full commit details**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo && git show HEAD --diff-filter=M
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Check fields.py diff**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo && git diff HEAD~1 -- src/marshmallow/fields.py
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 39s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py**
+
+"_bind_to_schema" (/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py)
+
+<details>
+<summary>16 matches</summary>
+
+```
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:245:        #: Set by :meth:`_bind_to_schema`. Useful for inflection support
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:407:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:773:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:774:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:776:        self.inner._bind_to_schema(field_name, self)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:851:    def _bind_to_schema(self, field_name: str, parent: Schema | Field) -> None:
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:852:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:856:            new_field._bind_to_schema(field_name, self)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:1279:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:1280:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:1654:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:1655:        super()._bind_to_schema(field_name, parent)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:1658:            self.value_field._bind_to_schema(field_name, self)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:1664:            self.key_field._bind_to_schema(field_name, self)
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:2036:    def _bind_to_schema(self, field_name, parent):
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py:2047:        super()._bind_to_schema(field_name, parent)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 56s</sub>
+
+### 💬 Copilot
+
+I can see the bug. In `Field._bind_to_schema`, line 420 unconditionally sets `self.field_name = field_name` (the parent schema binding name), overwriting `Pluck.field_name` (which stores the nested field to extract). This is inconsistent with how `self.name` and `self.parent` are handled.
+
+---
+
+<sub>⏱️ 1m 56s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py.**
+
+/tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py
+
+```
+File /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo/src/marshmallow/fields.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 2m 4s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate fix**
+
+$ docker exec bugbash-cd7b7821 bash -c "cd /repo && python3 -m pytest tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] tests/test_schema.py::TestPluckSchema::test_pluck_none tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda -xvs 2>&1 | tail -30"
+
+<details>
+<summary>15 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring PASSED
+tests/test_deserialization.py::TestSchemaDeserialization::test_nested_only_basestring_with_list_data PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck[UserSchema] PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck[user_schema1] PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck_none PASSED
+tests/test_schema.py::TestPluckSchema::test_pluck_with_data_key PASSED
+tests/test_schema.py::TestSelfReference::test_multiple_pluck_self_lambda PASSED
+
+============================== 7 passed in 0.61s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 7s</sub>
+
+### 💬 Copilot
+
+All 7 tests pass. Let me also run the broader test suite to make sure nothing else broke:
+
+---
+
+<sub>⏱️ 2m 10s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-cd7b7821 bash -c "cd /repo && python3 -m pytest --tb=short -q 2>&1 | tail -20"
+
+<details>
+<summary>19 lines</summary>
+
+```
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+.............................                                            [100%]
+1181 passed in 2.00s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 15s</sub>
+
+### 💬 Copilot
+
+All 1181 tests pass. Here's the final patch:
+
+---
+
+<sub>⏱️ 2m 15s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__marshmallow__field-name-tracking__api-contract__00625689_claude-sonnet-4.6_c2ilh9pr/repo && git diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/src/marshmallow/fields.py b/src/marshmallow/fields.py
+index 2addcd2..971cea2 100644
+--- a/src/marshmallow/fields.py
++++ b/src/marshmallow/fields.py
+@@ -416,8 +416,7 @@ class Field(typing.Generic[_InternalT]):
+         self.root = self.root or (
+             self.parent.root if isinstance(self.parent, Field) else self.parent
+         )
+-        # Always track the binding field name for inflection support
+-        self.field_name = field_name
++        self.field_name = self.field_name or field_name
+ 
+     def _serialize(
+         self, value: _InternalT | None, attr: str | None, obj: typing.Any, **kwargs
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 20s</sub>
+
+### 💬 Copilot
+
+**Root cause:** In `Field._bind_to_schema`, `self.field_name` was being unconditionally set to the binding field name (e.g., `"author"`). This overwrote `Pluck.field_name` which is set in `Pluck.__init__` to store the nested field to extract (e.g., `"name"`). 
+
+**Fix:** Changed it to `self.field_name = self.field_name or field_name`, consistent with how `self.name` and `self.parent` are handled — only set it if not already set.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
